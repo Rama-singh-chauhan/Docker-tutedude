@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: 8448673738/express-frontend:latest
+    container_name: express-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - FLASK_BACKEND_URL=http://backend:5000
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  backend:
+    image: 8448673738/flask-backend:latest
+    container_name: flask-backend
+    ports:
+      - "5001:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=app.py
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
